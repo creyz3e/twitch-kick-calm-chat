@@ -35,6 +35,14 @@ for (const site of ["twitch", "kick"] as const) {
       await expect(page.locator("#calm-chat-return")).toHaveCount(0);
     });
 
+    test("keeps receiving messages while the mouse is over it", async () => {
+      await page.setViewportSize({ width: 380, height: 720 }); // Leaves room below the chat.
+      await page.mouse.move(100, 700);
+      await page.mouse.move(100, 300);
+      await say(page, "sam", "still here");
+      await expect(rows(page).last()).toContainText("sam: still here");
+    });
+
     test("shows names, text, replies and links", async () => {
       await say(page, "sam", 'look <a href="https://example.com/x">example.com/x</a> :KEKW:', { reply: "alex" });
       const row = rows(page).last();

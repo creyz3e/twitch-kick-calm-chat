@@ -268,6 +268,8 @@ export function createReturnButton(onClick: () => void): HTMLElement {
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(`
     :host { position: absolute; right: 14px; bottom: 8px; z-index: 5; }
+    /* Kick shows its "new messages" button at the bottom. */
+    :host([data-site="kick"]) { top: 8px; bottom: auto; }
     button { font: 12px Arial, sans-serif; color: #efeff1; background: #18181b; border: 1px solid #6e6e78;
       border-radius: 4px; padding: 3px 8px; cursor: pointer; }
     button:hover { border-color: #efeff1; }

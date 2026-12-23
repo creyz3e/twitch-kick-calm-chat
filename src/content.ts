@@ -26,6 +26,8 @@ class CalmChat {
       showOriginal: () => void saveSettings({ enabled: false }),
     });
     this.view.host.dataset.site = site.name;
+    this.returnButton.dataset.site = site.name;
+    this.view.host.addEventListener("mouseenter", () => this.endHover());
     this.engine = new ChatEngine(this.view, settings);
     this.apply(settings);
     setInterval(() => this.tick(), 50);
@@ -60,6 +62,15 @@ class CalmChat {
     const container = this.site.container(list);
     if (this.view.host.parentElement !== container) container.append(this.view.host);
     this.hide(this.site.original(list));
+  }
+
+  /**
+   * Kick pauses its chat while the mouse is over it, which would hold back our
+   * messages too. Tell the page that the mouse has left when it is over Calm Chat.
+   */
+  private endHover(): void {
+    const container = this.view.host.parentElement;
+    container?.dispatchEvent(new MouseEvent("mouseout", { bubbles: true, relatedTarget: container.parentElement }));
   }
 
   private showReturnButton(list: HTMLElement | null): void {

@@ -8,6 +8,22 @@
     const scroller = document.querySelector("#chatroom-messages"), list = scroller.firstElementChild;
     const img = (name) => `<span class="relative" data-emote-id="1" data-emote-name="${name}"><div><img alt="${name}" src="https://kick.com/blink.gif"></div></span>`;
     let rows = [];
+    // Kick holds new messages back while the mouse is over the chat.
+    const box = document.querySelector("#box");
+    let paused = false, held = [];
+    document.addEventListener("mouseout", (e) => {
+      const from = box.contains(e.target), to = box.contains(e.relatedTarget);
+      if (from === to) return;
+      paused = to;
+      if (!paused) held.splice(0).forEach(show);
+    });
+    const show = (row) => {
+      rows.push(row);
+      while (rows.length > LIMIT) rows.shift().remove();
+      draw();
+      scroller.scrollTop = scroller.scrollHeight;
+      draw();
+    };
     window.clicked = [];
     const draw = () => {
       list.style.height = rows.length * HEIGHT + "px";
@@ -27,11 +43,8 @@
       row.innerHTML = `<div class="group/message"><div>${reply && `<button><svg></svg><span class="ml-1">Replying to <span>@${reply}</span>: <span class="inline">earlier</span></span></button>`}<div>
         <div class="inline-flex"><span class="text-neutral">09:57 PM</span><div class="inline-flex"><div class="flex"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="lime"/></svg></div><button class="inline font-bold" title="${user}" data-prevent-expand="true" style="color: rgb(189, 255, 40)">${user}</button></div><span aria-hidden="true">:&nbsp;</span></div><span class="leading-[1.55] font-normal">${body.replace(/:(\w+):/g, (_, n) => img(n))}</span></div></div></div>`;
       row.querySelector("button[title]").onclick = () => clicked.push(user);
-      rows.push(row);
-      while (rows.length > LIMIT) rows.shift().remove();
-      draw();
-      scroller.scrollTop = scroller.scrollHeight;
-      draw();
+      if (paused) held.push(row);
+      else show(row);
       return row;
     };
     window.moderate = (row) => {
