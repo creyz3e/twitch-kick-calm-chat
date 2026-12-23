@@ -53,10 +53,14 @@ for (const [name, enabled] of [["before", false], ["after", true]]) {
   await page.close();
 }
 const popup = await context.newPage();
-await popup.setViewportSize({ width: 320, height: 700 });
-await popup.goto(`chrome-extension://${new URL(worker.url()).host}/popup.html`);
-await popup.waitForTimeout(200);
-await popup.screenshot({ path: "docs/settings.png", fullPage: true });
+for (const colorScheme of ["light", "dark"]) {
+  await popup.emulateMedia({ colorScheme });
+  await popup.setViewportSize({ width: 360, height: 600 });
+  await popup.goto(`chrome-extension://${new URL(worker.url()).host}/popup.html`);
+  await popup.waitForTimeout(400);
+  await popup.setViewportSize({ width: 360, height: await popup.evaluate(() => document.documentElement.scrollHeight) });
+  await popup.screenshot({ path: `docs/settings-${colorScheme}.png` });
+}
 await context.close();
 
 const label = (text) => `pad=iw:ih+54:0:54:color=0x0e0e10,drawtext=text='${text}':fontcolor=white:fontsize=26:x=(w-tw)/2:y=14`;

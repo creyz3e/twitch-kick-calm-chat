@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- A chat bubble with a busy line that settles down. -->
+  <path fill="#14655a" d="M30 8h68a24 24 0 0 1 24 24v44a24 24 0 0 1-24 24H62l-26 21c-3 2-6 1-6-3v-18a24 24 0 0 1-24-24V32A24 24 0 0 1 30 8Z"/>
+  <path fill="none" stroke="#d8f6ee" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M22 54C27 26 37 26 43 54S59 80 66 60C70 49 76 54 84 54h22"/>
+</svg>

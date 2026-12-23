@@ -66,6 +66,7 @@ export class ChatView implements EngineView {
     const bar = document.createElement("div");
     bar.className = "bar";
     const original = button("Original chat", () => this.actions.showOriginal());
+    original.className = "quiet";
     original.title = "Switch back to the site's own chat (Alt+Shift+C)";
     bar.append(this.status, this.pauseButton, original);
     root.append(this.log, this.jump, bar);
@@ -209,6 +210,7 @@ export class ChatView implements EngineView {
     this.paused = paused;
     this.missed = 0;
     this.pauseButton.textContent = paused ? "Resume" : "Pause";
+    this.pauseButton.classList.toggle("on", paused);
     this.updateJump();
     this.updateLive();
     this.follow();

@@ -25,6 +25,7 @@ A free, open source browser extension that makes Twitch and Kick chat readable. 
 | **A steady pace** | You pick the speed, from one message every two seconds to no limit. If chat gets more than about 8 seconds ahead, the oldest waiting messages are skipped and counted at the bottom. |
 | **Folded spam** | "LETS GOOO", "lets gooooo" and the next 40 like it become one line with a count. |
 | **Clear text** | Atkinson Hyperlegible or OpenDyslexic, 12 to 32 px, with light, dark and high contrast themes. Hard-to-read name colours are adjusted for contrast. |
+| **Live preview** | The settings popup shows a sample chat that changes as you adjust things. |
 | **Highlights** | Messages with your name or chosen words are marked, and never folded or skipped. The streamer's messages are not skipped either. |
 | **Keyboard and screen readers** | Move through messages with the arrow keys. New messages can be read aloud, at the pace you set. |
 
@@ -41,7 +42,10 @@ Works in Chrome, Edge, Brave and other Chromium browsers, version 123 or later.
 
 To build it yourself, run `npm install` and `npm run build`, then load the `dist` folder instead.
 
-<img src="docs/settings.png" width="300" alt="The settings popup, with emote, speed, font, theme, size and highlight options">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/settings-dark.png">
+  <img src="docs/settings-light.png" width="360" alt="The settings popup: a live sample chat at the top, then controls for emotes, speed, font, theme, text size, badges and highlighted words, and a credit to Crey at the bottom">
+</picture>
 
 ## Privacy
 
@@ -77,4 +81,4 @@ The end-to-end tests need Chromium. Install it once with `npx playwright install
 
 [MIT](LICENSE). The bundled fonts are under the SIL Open Font License, and their license files ship in `dist/fonts`.
 
-Calm Chat is not affiliated with Twitch or Kick.
+Made by [Crey](https://github.com/creyz3e). Calm Chat is not affiliated with Twitch or Kick.

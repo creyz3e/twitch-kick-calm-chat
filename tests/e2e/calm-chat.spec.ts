@@ -169,12 +169,14 @@ test("saves settings from the popup", async ({ context, twitch, configure }) => 
   const id = new URL(context.serviceWorkers()[0]!.url()).host;
   const popup = await context.newPage();
   await popup.goto(`chrome-extension://${id}/popup.html`);
-  await popup.getByLabel("Theme").selectOption("contrast");
+  await popup.getByRole("radio", { name: "Contrast" }).check();
   await popup.getByLabel("Text size").fill("24");
-  await popup.getByLabel("Highlight these words").fill("sam, giveaway");
-  await popup.getByLabel("Highlight these words").blur();
+  await popup.getByLabel("Highlight words").fill("sam, giveaway");
+  await popup.getByLabel("Highlight words").blur();
   await expect(twitch.locator("#calm-chat")).toHaveAttribute("data-theme", "contrast");
   await expect(twitch.locator("#calm-chat")).toHaveCSS("font-size", "24px");
+  await expect(popup.locator("#preview .row").first()).toHaveCSS("font-size", "24px");
+  await expect(popup.getByRole("link", { name: "Crey" })).toHaveAttribute("href", "https://github.com/creyz3e");
   await popup.reload();
-  await expect(popup.getByLabel("Highlight these words")).toHaveValue("sam, giveaway");
+  await expect(popup.getByLabel("Highlight words")).toHaveValue("sam, giveaway");
 });

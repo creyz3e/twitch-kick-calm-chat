@@ -1,6 +1,7 @@
 import type { Badge, ChatMessage, Part } from "./message";
 
 export interface Site {
+  name: string;
   /** The element whose children are chat rows. */
   findList(): HTMLElement | null;
   /** What to hide while Calm Chat is on. */
@@ -16,6 +17,7 @@ export interface Site {
 }
 
 const twitch: Site = {
+  name: "twitch",
   findList: () =>
     document.querySelector<HTMLElement>(".seventv-chat-list") ??
     document.querySelector<HTMLElement>(".chat-scrollable-area__message-container"),
@@ -66,6 +68,7 @@ function readSevenTv(line: HTMLElement): ChatMessage | "deleted" {
 }
 
 const kick: Site = {
+  name: "kick",
   findList: () => document.querySelector<HTMLElement>("#chatroom-messages > div"),
   original: (list) => list.parentElement!,
   container: (list) => list.parentElement!.parentElement!,
