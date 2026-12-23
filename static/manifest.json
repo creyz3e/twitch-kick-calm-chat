@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Calm Chat for Twitch and Kick",
+  "name": "Calm Chat: Readable Chat for Twitch and Kick",
   "short_name": "Calm Chat",
   "version": "0.1.0",
-  "description": "Readable live chat: still emotes, a pace you can follow, folded spam and clearer fonts.",
+  "description": "Make Twitch and Kick chat readable: stop animated emotes, slow down fast chat, hide repeated spam and use clearer fonts.",
   "minimum_chrome_version": "123",
   "permissions": ["storage"],
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },

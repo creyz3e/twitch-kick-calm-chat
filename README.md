@@ -1,8 +1,8 @@
 <img src="static/icons/128.png" width="64" alt="">
 
-# Calm Chat for Twitch and Kick
+# Calm Chat: readable chat for Twitch and Kick
 
-A browser extension that makes live chat readable. It holds emotes still, slows chat to a pace you can follow, folds repeated spam into one line, and lets you choose the font, size and colours.
+A free, open source browser extension that makes Twitch and Kick chat readable. It stops animated emotes, slows down fast chat, folds repeated spam into one line, and lets you choose the font, size and colours.
 
 ![The same made-up chat side by side. Without Calm Chat, messages rush past with moving emotes. With it, repeats become one line with a count and emotes stay still.](docs/demo.gif)
 
@@ -32,7 +32,7 @@ Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> to switch to the original cha
 
 Works in Chrome, Edge, Brave and other Chromium browsers, version 123 or later.
 
-1. Clone this repository and run `npm install`, then `npm run build`.
+1. Run `git clone https://github.com/creyz3e/twitch-kick-calm-chat`, then `npm install` and `npm run build` inside the folder.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the `dist` folder.
 4. Open any live channel on Twitch or Kick.
