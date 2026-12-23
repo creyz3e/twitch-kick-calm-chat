@@ -1,7 +1,7 @@
 name: Release
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
 permissions:
   contents: write
 jobs:
@@ -17,6 +17,6 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: mv dist calm-chat && zip -r calm-chat.zip calm-chat
-      - run: gh release create "$GITHUB_REF_NAME" calm-chat.zip --title "Calm Chat $GITHUB_REF_NAME" --generate-notes
+      - run: gh release upload "$GITHUB_REF_NAME" calm-chat.zip
         env:
           GH_TOKEN: ${{ github.token }}
