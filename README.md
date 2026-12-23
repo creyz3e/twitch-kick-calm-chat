@@ -49,7 +49,7 @@ To build it yourself, run `npm install` and `npm run build`, then load the `dist
 
 ## Privacy
 
-Calm Chat reads the chat that is already on your page. It has no server, no account and no tracking, and it asks for one permission, `storage`, to remember your settings.
+Calm Chat reads the chat that is already on your page. It has no server, no account and no tracking, and it asks for one permission, `storage`, to remember your settings. Read the [privacy policy](PRIVACY.md).
 
 ## Known limits
 
