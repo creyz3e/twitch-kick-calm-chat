@@ -258,6 +258,24 @@ export class ChatView implements EngineView {
   }
 }
 
+/** Shown in the corner of the original chat, so there is always a way back. */
+export function createReturnButton(onClick: () => void): HTMLElement {
+  const host = document.createElement("div");
+  host.id = "calm-chat-return";
+  const root = host.attachShadow({ mode: "open" });
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(`
+    :host { position: absolute; right: 14px; bottom: 8px; z-index: 5; }
+    button { font: 12px Arial, sans-serif; color: #efeff1; background: #18181b; border: 1px solid #6e6e78;
+      border-radius: 4px; padding: 3px 8px; cursor: pointer; }
+    button:hover { border-color: #efeff1; }
+    button:focus-visible { outline: 2px solid #9ad1ff; }
+  `);
+  root.adoptedStyleSheets = [sheet];
+  root.append(button("Calm Chat", onClick));
+  return host;
+}
+
 function renderBadge(badge: Badge, animated: boolean): Node {
   const box = document.createElement("span");
   box.className = "badge";

@@ -28,7 +28,7 @@ A free, open source browser extension that makes Twitch and Kick chat readable. 
 | **Highlights** | Messages with your name or chosen words are marked, and never folded or skipped. The streamer's messages are not skipped either. |
 | **Keyboard and screen readers** | Move through messages with the arrow keys. New messages can be read aloud, at the pace you set. |
 
-Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> to switch to the original chat and back.
+Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> to switch to the original chat and back, or use the button in the corner of the chat.
 
 ## Install
 

@@ -3,7 +3,7 @@ import { ChatFeed } from "./feed";
 import { matchesHighlight, type ChatMessage } from "./message";
 import { loadSettings, onSettingsChange, saveSettings, type FontChoice, type Settings } from "./settings";
 import { channelName, currentSite, type Site } from "./sites";
-import { ChatView } from "./view";
+import { ChatView, createReturnButton } from "./view";
 
 const HIDDEN = "data-calm-chat-hidden";
 
@@ -14,6 +14,7 @@ class CalmChat {
   private hidden: HTMLElement | null = null;
   private rows = new Map<number, WeakRef<HTMLElement>>();
   private channel = channelName();
+  private returnButton = createReturnButton(() => void saveSettings({ enabled: true }));
 
   constructor(
     private site: Site,
@@ -46,7 +47,9 @@ class CalmChat {
 
   /** Both sites swap pages without reloading, so keep checking that we are in the right place. */
   private check(): void {
-    const list = this.settings.enabled ? this.site.findList() : null;
+    const found = this.site.findList();
+    this.showReturnButton(this.settings.enabled ? null : found);
+    const list = this.settings.enabled ? found : null;
     const channel = channelName();
     if (this.feed && (this.feed.list !== list || channel !== this.channel)) this.detach();
     this.channel = channel;
@@ -55,6 +58,12 @@ class CalmChat {
     const container = this.site.container(list);
     if (this.view.host.parentElement !== container) container.append(this.view.host);
     this.hide(this.site.original(list));
+  }
+
+  private showReturnButton(list: HTMLElement | null): void {
+    const container = list && this.site.container(list);
+    if (!container) this.returnButton.remove();
+    else if (this.returnButton.parentElement !== container) container.append(this.returnButton);
   }
 
   private attach(list: HTMLElement): void {

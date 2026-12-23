@@ -23,15 +23,16 @@ for (const site of ["twitch", "kick"] as const) {
       await expect(rows(page).filter({ hasText: "here before the extension" })).toBeVisible();
     });
 
-    test("replaces the original list and switches back", async ({ configure }) => {
+    test("replaces the original list and switches back", async () => {
       const original = page.locator("[data-calm-chat-hidden]");
       await expect(original).toHaveCount(1);
       await expect(original).toBeHidden();
       await page.getByRole("button", { name: "Original chat" }).click();
       await expect(page.locator("#calm-chat")).toHaveCount(0);
       await expect(original).toHaveCount(0);
-      await configure({ enabled: true });
+      await page.getByRole("button", { name: "Calm Chat" }).click();
       await expect(rows(page).first()).toBeVisible();
+      await expect(page.locator("#calm-chat-return")).toHaveCount(0);
     });
 
     test("shows names, text, replies and links", async () => {
