@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Calm Chat settings</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Calm Chat</h1>
+      <label class="switch"><input type="checkbox" name="enabled" /> On</label>
+    </header>
+    <form>
+      <fieldset>
+        <legend>Motion and pace</legend>
+        <label>Emotes
+          <select name="emotes">
+            <option value="hover">Still, play on hover</option>
+            <option value="still">Always still</option>
+            <option value="text">Show names only</option>
+            <option value="animated">Animated</option>
+          </select>
+        </label>
+        <label for="rate">Speed <output for="rate"></output>
+          <input type="range" name="rate" id="rate" min="0" max="7" step="1" />
+        </label>
+        <label class="check"><input type="checkbox" name="fold" /> Fold repeated messages and emotes</label>
+      </fieldset>
+      <fieldset>
+        <legend>Reading</legend>
+        <label>Font
+          <select name="font">
+            <option value="atkinson">Atkinson Hyperlegible</option>
+            <option value="opendyslexic">OpenDyslexic</option>
+            <option value="site">Standard</option>
+          </select>
+        </label>
+        <label>Theme
+          <select name="theme">
+            <option value="auto">Match the site</option>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="contrast">High contrast</option>
+          </select>
+        </label>
+        <label for="fontSize">Text size <output for="fontSize"></output>
+          <input type="range" name="fontSize" id="fontSize" min="12" max="32" step="1" />
+        </label>
+        <label for="spacing">Space between messages <output for="spacing"></output>
+          <input type="range" name="spacing" id="spacing" min="0" max="16" step="1" />
+        </label>
+        <label class="check"><input type="checkbox" name="badges" /> Show badges</label>
+        <label class="check"><input type="checkbox" name="timestamps" /> Show times</label>
+      </fieldset>
+      <fieldset>
+        <legend>Attention</legend>
+        <label>Highlight these words, separated by commas
+          <input type="text" name="highlights" placeholder="your name, giveaway" autocomplete="off" />
+        </label>
+        <label class="check"><input type="checkbox" name="announce" /> Let my screen reader read new messages</label>
+      </fieldset>
+    </form>
+    <footer>Alt+Shift+C switches to the original chat and back.</footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

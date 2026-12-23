@@ -1,0 +1,6 @@
+/* The original list keeps running underneath so the site can carry on feeding it. */
+[data-calm-chat-hidden] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

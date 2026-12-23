@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <!-- Mirrors the structure of Kick chat as seen in December 2026, including its virtual list. All names and messages are made up. -->
+  <style>body{margin:0;background:#0b0e0f;color:#fff;font:13px Arial}#box{position:relative;height:640px;overflow:hidden}#chatroom-messages{height:100%;overflow-y:auto}#chatroom-messages>div{position:relative}[data-index]{position:absolute;left:0;right:0;height:24px}</style>
+  <div id="channel-chatroom"><div id="box" data-chat-entries="true"><div id="chatroom-messages"><div></div></div></div></div>
+  <script>
+    const LIMIT = 100, HEIGHT = 24;
+    const scroller = document.querySelector("#chatroom-messages"), list = scroller.firstElementChild;
+    const img = (name) => `<span class="relative" data-emote-id="1" data-emote-name="${name}"><div><img alt="${name}" src="https://kick.com/blink.gif"></div></span>`;
+    let rows = [];
+    window.clicked = [];
+    const draw = () => {
+      list.style.height = rows.length * HEIGHT + "px";
+      const first = Math.max(0, Math.floor(scroller.scrollTop / HEIGHT) - 5);
+      const last = Math.ceil((scroller.scrollTop + scroller.clientHeight) / HEIGHT) + 5;
+      rows.forEach((row, i) => {
+        row.dataset.index = i;
+        row.style.transform = `translateY(${i * HEIGHT}px)`;
+        const visible = i >= first && i <= last;
+        if (visible && !row.isConnected) list.append(row);
+        if (!visible && row.isConnected) row.remove();
+      });
+    };
+    scroller.addEventListener("scroll", draw);
+    window.add = (user, body, { reply = "" } = {}) => {
+      const row = document.createElement("div");
+      row.innerHTML = `<div class="group/message"><div>${reply && `<button><svg></svg><span class="ml-1">Replying to <span>@${reply}</span>: <span class="inline">earlier</span></span></button>`}<div>
+        <div class="inline-flex"><span class="text-neutral">09:57 PM</span><div class="inline-flex"><div class="flex"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="lime"/></svg></div><button class="inline font-bold" title="${user}" data-prevent-expand="true" style="color: rgb(189, 255, 40)">${user}</button></div><span aria-hidden="true">:&nbsp;</span></div><span class="leading-[1.55] font-normal">${body.replace(/:(\w+):/g, (_, n) => img(n))}</span></div></div></div>`;
+      row.querySelector("button[title]").onclick = () => clicked.push(user);
+      rows.push(row);
+      while (rows.length > LIMIT) rows.shift().remove();
+      draw();
+      scroller.scrollTop = scroller.scrollHeight;
+      draw();
+      return row;
+    };
+    window.moderate = (row) => {
+      row.querySelector("span.font-normal").outerHTML = '<span class="text-neutral"><span class="font-semibold">Deleted by a moderator</span></span>';
+    };
+    add("early_bird", "here before the extension");
+    const divider = document.createElement("div");
+    divider.innerHTML = '<div><div class="h-px"></div><div>New messages</div><div class="h-px"></div></div>';
+    rows.push(divider); draw();
+  </script>
+</html>

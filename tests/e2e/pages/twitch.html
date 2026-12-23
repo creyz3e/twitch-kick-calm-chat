@@ -1,0 +1,29 @@
+<!doctype html>
+<html class="tw-root--theme-dark">
+  <!-- Mirrors the structure of Twitch chat as seen in December 2026. All names and messages are made up. -->
+  <style>body{margin:0;background:#18181b;color:#efeff1;font:13px Arial}.chat-list--default{position:relative;height:640px}.scrollable-area{height:100%;overflow:auto}.chat-line__message{padding:5px 20px;line-height:20px;overflow-wrap:anywhere}.chat-line__status{padding:5px 20px;color:#adadb8}.chat-line__username-container{display:inline-block}.chat-author__display-name{font-weight:700}button{all:unset}.chat-badge{height:18px;margin-right:3px;vertical-align:middle}.chat-image{height:28px;margin:-5px 0;vertical-align:middle}</style>
+  <section class="chat-room"><div class="chat-list--default font-scale--default"><div><div class="scrollable-area">
+    <div class="chat-scrollable-area__message-container" role="log"></div>
+  </div></div></div></section>
+  <script>
+    const list = document.querySelector(".chat-scrollable-area__message-container");
+    const scroller = document.querySelector(".scrollable-area");
+    const img = (name) => `<span class="chat-line__message--emote-button"><button><img class="chat-image chat-line__message--emote" alt="${name}" src="https://www.twitch.tv/blink.gif" srcset="https://www.twitch.tv/blink.gif 1x, https://www.twitch.tv/blink.gif?2 2x"></button></span>`;
+    window.clicked = [];
+    window.add = (user, body, { color = "rgb(0, 0, 255)", reply = "" } = {}) => {
+      const row = document.createElement("div");
+      row.innerHTML = `<div><div class="chat-line__message" data-a-target="chat-line-message">
+        ${reply && `<div><p>Replying to <span>@${reply}</span>: earlier</p></div>`}
+        <div class="chat-line__username-container"><span><button data-a-target="chat-badge"><img alt="Subscriber" class="chat-badge" src="https://www.twitch.tv/blink.gif"></button></span><span class="chat-line__username" role="button"><span><span class="chat-author__display-name" style="color: ${color}">${user}</span></span></span></div><span aria-hidden="true">: </span><span data-a-target="chat-line-message-body">${body.replace(/:(\w+):/g, (_, n) => img(n))}</span></div></div>`;
+      row.querySelector(".chat-line__username").onclick = () => clicked.push(user);
+      list.append(row);
+      while (list.children.length > 150) list.firstChild.remove();
+      scroller.scrollTop = scroller.scrollHeight;
+      return row;
+    };
+    const welcome = document.createElement("div");
+    welcome.innerHTML = '<div class="chat-line__status"><span>Welcome to the chat room!</span></div>';
+    list.append(welcome);
+    add("early_bird", "here before the extension");
+  </script>
+</html>
