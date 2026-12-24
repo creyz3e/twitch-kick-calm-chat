@@ -1,9 +1,9 @@
 {
   "name": "twitch-kick-calm-chat",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "Readable live chat for Twitch and Kick: still emotes, a pace you can follow, folded spam and clearer fonts.",
-  "author": "Crey (https://github.com/creyz3e)",
+  "author": "creyz3e (https://github.com/creyz3e)",
   "license": "MIT",
   "type": "module",
   "scripts": {

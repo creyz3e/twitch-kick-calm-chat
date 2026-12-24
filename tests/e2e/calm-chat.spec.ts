@@ -184,7 +184,7 @@ test("saves settings from the popup", async ({ context, twitch, configure }) => 
   await expect(twitch.locator("#calm-chat")).toHaveAttribute("data-theme", "contrast");
   await expect(twitch.locator("#calm-chat")).toHaveCSS("font-size", "24px");
   await expect(popup.locator("#preview .row").first()).toHaveCSS("font-size", "24px");
-  await expect(popup.getByRole("link", { name: "Crey" })).toHaveAttribute("href", "https://github.com/creyz3e");
+  await expect(popup.getByRole("link", { name: "creyz3e" })).toHaveAttribute("href", "https://github.com/creyz3e");
   await popup.reload();
   await expect(popup.getByLabel("Highlight words")).toHaveValue("sam, giveaway");
 });

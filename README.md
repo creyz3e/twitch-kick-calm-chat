@@ -47,7 +47,7 @@ If you downloaded a zip from [Releases](https://github.com/creyz3e/twitch-kick-c
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/settings-dark.png">
-  <img src="docs/settings-light.png" width="360" alt="The settings popup: a live sample chat at the top, then controls for emotes, speed, font, theme, text size, badges and highlighted words, and a credit to Crey at the bottom">
+  <img src="docs/settings-light.png" width="360" alt="The settings popup: a live sample chat at the top, then controls for emotes, speed, font, theme, text size, badges and highlighted words, and a credit to creyz3e at the bottom">
 </picture>
 
 ## Privacy
@@ -84,4 +84,4 @@ The end-to-end tests need Chromium. Install it once with `npx playwright install
 
 [MIT](LICENSE). The bundled fonts are under the SIL Open Font License, and their license files ship in `dist/fonts`.
 
-Made by [Crey](https://github.com/creyz3e). Calm Chat is not affiliated with Twitch or Kick.
+Made by [creyz3e](https://github.com/creyz3e). Calm Chat is not affiliated with Twitch or Kick.

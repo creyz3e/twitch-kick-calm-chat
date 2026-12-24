@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Calm Chat: Readable Chat for Twitch and Kick",
   "short_name": "Calm Chat",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "homepage_url": "https://github.com/creyz3e/twitch-kick-calm-chat",
   "description": "Make Twitch and Kick chat readable: stop animated emotes, slow down fast chat, hide repeated spam and use clearer fonts.",
   "minimum_chrome_version": "123",
