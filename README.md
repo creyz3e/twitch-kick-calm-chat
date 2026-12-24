@@ -37,20 +37,13 @@ Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> to switch to the original cha
 
 Works in Chrome, Edge, Brave and other Chromium browsers, version 123 or later.
 
-**[Add Calm Chat from the Chrome Web Store](https://chromewebstore.google.com/detail/calm-chat-readable-chat-f/gkjgahmigjbjbfbpajfannaaofcobfak)**, then open any live channel on Twitch or Kick. Updates arrive on their own.
+Most people should [add Calm Chat from the Chrome Web Store](https://chromewebstore.google.com/detail/calm-chat-readable-chat-f/gkjgahmigjbjbfbpajfannaaofcobfak), which keeps it up to date. To work on the code:
 
-<details>
-<summary>Install the newest version by hand</summary>
-
-The store can be a little behind, because Google reviews each update.
-
-1. Download [calm-chat.zip](https://github.com/creyz3e/twitch-kick-calm-chat/releases/latest/download/calm-chat.zip) and unzip it.
+1. Run `npm install` and `npm run build`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and select the `calm-chat` folder.
+3. Choose **Load unpacked** and select the `dist` folder.
 
-</details>
-
-To build it yourself, run `npm install` and `npm run build`, then load the `dist` folder instead.
+If you downloaded a zip from [Releases](https://github.com/creyz3e/twitch-kick-calm-chat/releases), unzip it, skip step 1 and select its `calm-chat` folder.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/settings-dark.png">
